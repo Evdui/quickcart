@@ -4,7 +4,7 @@ import '../styles/ProductList.css';
 function ProductList({ products }) {
   return (
     <div>
-      <h2>Products</h2>
+      <h2>Our Products</h2>
 
       <div className="grid">
         {products.map((p) => (
