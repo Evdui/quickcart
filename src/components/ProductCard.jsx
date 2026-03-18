@@ -1,16 +1,27 @@
 import '../styles/ProductCard.css';
 
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   return (
-    <div className="card">
-      <img src={product.image} alt={product.name} />
+    <div className="product-card">
+      <div className="product-image-container">
+        <img src={product.image} alt={product.name} className="product-image" />
+      </div>
 
-      <h3>{product.name}</h3>
-      <p>{product.description}</p>
+      <div className="product-info">
+        <h3>{product.name}</h3>
+        <p>{product.description}</p>
 
-      <div className="bottom">
-        <span>${product.price}</span>
-        <span>{product.category}</span>
+        <div className="product-footer">
+          <span>${product.price}</span>
+          <span>{product.category}</span>
+        </div>
+
+        <button 
+          className="add-to-cart-btn"
+          onClick={() => onAddToCart(product)}
+        >
+          Add to Cart
+        </button>
       </div>
     </div>
   );

@@ -1,10 +1,18 @@
 import '../styles/Header.css';
 
-function Header() {
+function Header({ cartItemCount, onCartClick }) {
   return (
     <header className="header">
-      <h1>🛒 QuickCart</h1>
-      <p>Simple shopping app</p>
+      <div className="header-content">
+        <h1>🛒 QuickCart</h1>
+
+        <button className="cart-icon-btn" onClick={onCartClick}>
+          🛒
+          {cartItemCount > 0 && (
+            <span className="cart-badge">{cartItemCount}</span>
+          )}
+        </button>
+      </div>
     </header>
   );
 }

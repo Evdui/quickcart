@@ -1,14 +1,18 @@
 import ProductCard from './ProductCard';
 import '../styles/ProductList.css';
 
-function ProductList({ products }) {
+function ProductList({ products, onAddToCart }) {
   return (
-    <div>
-      <h2>Products</h2>
+    <div className="product-list">
+      <h2>Our Products</h2>
 
-      <div className="grid">
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
+      <div className="product-grid">
+        {products.map(p => (
+          <ProductCard 
+            key={p.id} 
+            product={p} 
+            onAddToCart={onAddToCart}
+          />
         ))}
       </div>
     </div>
