@@ -1,17 +1,26 @@
 import '../styles/CartSidebar.css';
+import { useCart } from '../context/CartContext';
 
-function CartSidebar({ isOpen, onClose, cart, onUpdateQuantity, onRemoveItem }) {
+function CartSidebar() {
+  const {
+    cart,
+    isCartOpen,
+    toggleCart,
+    updateQuantity,
+    removeFromCart
+  } = useCart();
 
-  const total = cart.reduce((sum, item) => 
-    sum + item.price * item.quantity, 0
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
   );
 
   return (
-    <div className={`cart-sidebar ${isOpen ? 'open' : ''}`}>
+    <div className={`cart-sidebar ${isCartOpen ? 'open' : ''}`}>
 
       <div className="cart-header">
         <h2>Your Cart</h2>
-        <button onClick={onClose}>✕</button>
+        <button onClick={toggleCart}>✕</button>
       </div>
 
       <div className="cart-items">
@@ -28,12 +37,12 @@ function CartSidebar({ isOpen, onClose, cart, onUpdateQuantity, onRemoveItem }) 
               </div>
 
               <div>
-                <button onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}>-</button>
+                <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
                 <span>{item.quantity}</span>
-                <button onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}>+</button>
+                <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
               </div>
 
-              <button onClick={() => onRemoveItem(item.id)}>✕</button>
+              <button onClick={() => removeFromCart(item.id)}>✕</button>
             </div>
           ))
         )}
