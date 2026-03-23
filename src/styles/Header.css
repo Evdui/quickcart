@@ -4,3 +4,23 @@
   text-align: center;
   padding: 20px;
 }
+.nav a {
+  color: white;              /* makes links visible */
+  text-decoration: none;     /* removes underline */
+  margin: 0 10px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: #ffd700;            /* gold hover effect 🔥 */
+}
+.header a {
+  color: white;
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 10px 0;
+}
